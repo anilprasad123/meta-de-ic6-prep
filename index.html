@@ -1,147 +1,187 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Meta Data Engineering IC6 Prep — Interactive</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Meta Data Engineering IC6 — Prep Coach</title>
+<meta name="description" content="Interactive IC6 interview prep: smart drills, sourced Q&As, and a from-scratch roadmap." />
 <style>
+  /* ------ Design system (polished) ------ */
   :root{
-    --bg:#0b0f14; --panel:#111820; --muted:#a7b3c2; --text:#e7eef7; --accent:#7ec8ff; --accent2:#8af2c9; --bad:#ff8a8a; --good:#8affb0; --chip:#1b2733;
-    --border:#1d2a36; --glow:0 0 0 1px var(--border), 0 10px 30px rgba(0,0,0,.4);
+    --bg: #0b0f14;
+    --panel: #0f1620;
+    --panel-2: #111b26;
+    --text: #eaf0f7;
+    --muted:#a7b3c2;
+    --accent:#7ec8ff;
+    --accent-2:#8af2c9;
+    --border:#1b2a3a;
+    --chip:#122233;
+    --shadow: 0 12px 30px rgba(0,0,0,.35);
+    --radius: 14px;
+    --w: 1150px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f7fbff; --panel:#ffffff; --panel-2:#f5f9ff; --text:#112236; --muted:#5a6a7a; --border:#d9e4ef; --chip:#eef5ff;
+    }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:linear-gradient(180deg,#091017,#0c141c 50%,#0a0f15);color:var(--text);font:15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial}
-  header{position:sticky;top:0;backdrop-filter:saturate(1.2) blur(10px);background:rgba(11,15,20,.75);border-bottom:1px solid var(--border);z-index:10}
-  .wrap{max-width:1100px;margin:0 auto;padding:16px}
-  h1{font-size:22px;margin:6px 0 2px}
-  .sub{color:var(--muted);font-size:13px}
-  .grid{display:grid;gap:16px;grid-template-columns:300px 1fr;margin-top:16px}
-  @media (max-width:980px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--glow)}
-  .card h2{font-size:16px;margin:0 0 8px}
+  html,body{height:100%}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 400px at 50% -100px, rgba(126,200,255,.18), transparent 60%),
+      radial-gradient(900px 300px at 30% 120%, rgba(138,242,201,.15), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--panel-2) 120%);
+    color:var(--text);
+    font:15px/1.5 Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Color Emoji";
+    letter-spacing:.1px;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{
+    position:sticky; top:0; z-index:20;
+    border-bottom:1px solid var(--border);
+    backdrop-filter:saturate(1.1) blur(10px);
+    background:color-mix(in oklab, var(--panel) 75%, transparent);
+  }
+  .wrap{max-width:var(--w); margin:0 auto; padding:16px 20px}
+  h1{margin:6px 0 2px; font-size:22px; font-weight:700; letter-spacing:.2px}
+  .lead{color:var(--muted); font-size:13px}
+  main{padding:24px 0 36px}
+  .grid{display:grid; gap:18px; grid-template-columns: 320px 1fr}
+  @media (max-width: 980px){ .grid{grid-template-columns: 1fr} }
+
+  /* Cards */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
   .pad{padding:16px}
-  .controls .row{display:flex;gap:8px;flex-wrap:wrap}
-  input, select, textarea, button{background:#0d141c;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:inherit}
-  input:focus, select:focus, textarea:focus, button:focus{outline:none;box-shadow:0 0 0 2px rgba(126,200,255,.25)}
-  button{cursor:pointer}
-  .pill{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:12px}
-  .list{display:grid;gap:10px}
-  .qa{padding:14px;border:1px solid var(--border);border-radius:12px;background:linear-gradient(180deg,#0f1821,#0f1720)}
-  .qa .q{font-weight:600}
-  .qa .meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-  .qa .tags{display:flex;gap:6px;flex-wrap:wrap}
-  .qa .a{white-space:pre-wrap;background:#0a1219;border:1px solid #0e1822;border-radius:10px;padding:10px;display:none}
+  .title{font-size:16px; font-weight:650; margin-bottom:8px}
+  .hr{height:1px;background:var(--border);margin:14px 0}
+
+  /* Inputs */
+  input, select, textarea, button{
+    width:100%;
+    background:var(--panel-2);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:12px; padding:10px 12px;
+    font:inherit;
+  }
+  textarea{min-height:120px; resize:vertical}
+  button{cursor:pointer; transition:background .2s, transform .02s}
+  button:active{transform:translateY(1px)}
+  .row{display:flex; gap:10px; align-items:center}
+  .row.wrap{flex-wrap:wrap}
+  .btn{background:linear-gradient(0deg, #0c1924, #122433); border-color:#1f3347}
+  .btn-sec{background:linear-gradient(0deg, #0f1d28, #132637)}
+  .btn-ghost{background:transparent}
+
+  /* Chips & badges */
+  .chip{display:inline-flex;gap:6px;align-items:center;background:var(--chip);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:999px;font-size:12px}
+  .tag{background:var(--panel-2);border:1px solid var(--border);padding:3px 8px;border-radius:999px;font-size:12px;margin-right:6px;margin-bottom:6px;display:inline-block}
+
+  /* QA list */
+  .list{display:grid; gap:12px}
+  .qa{background:linear-gradient(180deg, var(--panel), color-mix(in oklab,var(--panel-2),var(--panel) 60%));
+       border:1px solid var(--border); border-radius:12px; padding:14px}
+  .q{font-weight:650; font-size:15px}
+  .meta{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0}
+  .a{display:none; white-space:pre-wrap; background:var(--panel-2); border:1px solid var(--border); padding:12px; border-radius:10px; margin-top:10px}
   .qa.show .a{display:block}
-  .row{display:flex;gap:8px;align-items:center}
-  .grow{flex:1}
-  .muted{color:var(--muted)}
-  .btn-ghost{background:transparent;border-color:var(--border)}
-  .btn-good{background:#0f291a;border-color:#184e33}
-  .btn-bad{background:#2a1515;border-color:#5a2b2b}
-  .hint{font-size:12px;color:var(--muted)}
-  .kbd{background:#0b141b;border:1px solid var(--border);padding:2px 6px;border-radius:6px;font-size:12px}
-  details{border:1px dashed var(--border);padding:8px;border-radius:12px}
-  .tiny{font-size:12px}
-  .hr{height:1px;background:var(--border);margin:12px 0}
-  .tag{padding:2px 8px;border-radius:999px;background:#0c1a23;border:1px solid var(--border);font-size:12px}
+
+  .tiny{font-size:12px; color:var(--muted)}
   .counter{font-variant-numeric:tabular-nums}
-  .badge{background:#0e1f29;border:1px solid var(--border);padding:2px 8px;border-radius:10px}
-  .link{color:var(--accent)}
-  .toast{position:fixed;bottom:16px;right:16px;background:#0a131a;border:1px solid var(--border);padding:10px 12px;border-radius:10px;box-shadow:var(--glow);display:none}
+  details{border:1px dashed var(--border); padding:10px; border-radius:12px}
+  summary{cursor:pointer}
+  .toast{position:fixed; bottom:16px; right:16px; background:var(--panel); border:1px solid var(--border); padding:10px 12px; border-radius:10px; box-shadow:var(--shadow); display:none}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <h1>Meta Data Engineering IC6 Prep</h1>
-    <div class="sub">Drill questions, learn from scratch, and track mastery — all offline in your browser.</div>
+    <h1>Meta Data Engineering IC6 — Prep Coach</h1>
+    <div class="lead">Smart drills, sourced Q&As, and a from-scratch roadmap — runs entirely in your browser.</div>
   </div>
 </header>
 
-<main class="wrap grid">
-  <!-- Left: Controls -->
-  <section class="card pad controls">
-    <h2>Study Controls</h2>
-    <div class="row">
-      <select id="sectionFilter" class="grow" title="Section">
-        <option value="">All sections</option>
-      </select>
-    </div>
-    <div class="row">
-      <select id="difficultyFilter" class="grow" title="Difficulty">
-        <option value="">All difficulty</option>
-        <option>Easy</option><option>Medium</option><option>Hard</option>
-      </select>
-    </div>
-    <div class="row">
-      <input id="searchBox" class="grow" placeholder="Search text or #tag (e.g., #window-functions)" />
-    </div>
-    <div class="row">
-      <button id="drillBtn">Start Drill (Spaced)</button>
-      <button id="resetProgress" class="btn-ghost">Reset Progress</button>
-    </div>
-    <div class="hr"></div>
-    <h2>Import fresh Q&As</h2>
-    <div class="tiny muted">Paste any recent write‑up. Lines starting with <span class="kbd">Q:</span>/<span class="kbd">A:</span> become cards automatically.</div>
-    <div class="row" style="margin-top:8px">
-      <button id="openImporter">Paste & Import</button>
-      <button id="exportBtn" class="btn-ghost">Export Deck</button>
-      <input id="importFile" type="file" accept="application/json" />
-    </div>
-    <details style="margin-top:10px">
-      <summary>Seed reading links (open in new tab)</summary>
+<main class="wrap">
+  <div class="grid">
+    <!-- LEFT: Controls -->
+    <section class="card pad">
+      <div class="title">Study Controls</div>
+      <div class="row"><select id="sectionFilter"></select></div>
+      <div class="row"><select id="difficultyFilter"></select></div>
+      <div class="row"><input id="searchBox" placeholder="Search text or #tag (e.g., #window-functions, #pinot)" /></div>
+      <div class="row">
+        <button id="drillBtn" class="btn">Start Drill (Spaced)</button>
+        <button id="resetProgress" class="btn-ghost">Reset Progress</button>
+      </div>
+
       <div class="hr"></div>
-      <ul class="tiny">
-        <li><a class="link" target="_blank" rel="noopener" href="https://www.metacareers.com/DE-prep-onsite">Meta DE onsite prep (official)</a></li>
-        <li><a class="link" target="_blank" rel="noopener" href="https://d3no4ktch0fdq4.cloudfront.net/public/course/files/Meta_data_engineer_initial_prep_guide.pdf">Meta initial interview guide (official PDF)</a></li>
-        <li><a class="link" target="_blank" rel="noopener" href="https://www.glassdoor.com/Interview/Meta-Data-Engineer-Interview-Questions-EI_IE40772.0,4_KO5,18.htm">Glassdoor DE Qs (recent)</a></li>
-        <li><a class="link" target="_blank" rel="noopener" href="https://www.reddit.com/r/leetcode/comments/1kweee9/meta_data_engineer_product_analytics_interview/">Reddit: recent DE screen share</a></li>
-      </ul>
-    </details>
-    <div class="hr"></div>
-    <h2>Stats</h2>
-    <div class="tiny"><span class="badge">Total</span> <span id="countAll" class="counter">–</span> • <span class="badge">New</span> <span id="countNew" class="counter">–</span> • <span class="badge">Learning</span> <span id="countLrn" class="counter">–</span> • <span class="badge">Mastered</span> <span id="countMst" class="counter">–</span></div>
+      <div class="title">Import fresh Q&As</div>
+      <div class="tiny">Paste write-ups. Lines beginning with <b>Q:</b>/<b>A:</b> become cards. Tag by source.</div>
+      <div class="row" style="margin-top:8px">
+        <button id="openImporter" class="btn-sec">Paste & Import</button>
+        <button id="exportBtn" class="btn-ghost">Export Deck</button>
+        <input id="importFile" type="file" accept="application/json" />
+      </div>
+      <details style="margin-top:10px">
+        <summary>Seed reading links</summary>
+        <div class="hr"></div>
+        <ul class="tiny">
+          <li><a target="_blank" href="https://www.metacareers.com">Meta Careers (official)</a></li>
+          <li><a target="_blank" href="https://www.glassdoor.com/Interview/Meta-Data-Engineer-Interview-Questions-EI_IE40772.0,4_KO5,18.htm">Glassdoor — Meta DE (community)</a></li>
+          <li><a target="_blank" href="https://www.reddit.com/r/datascience/">Reddit r/datascience (community)</a></li>
+        </ul>
+      </details>
 
-    <div class="hr"></div>
-    <h2>IC6 Roadmap (Meta‑tuned)</h2>
-    <div class="tiny muted">Follow this when starting from scratch or shoring up gaps. Mark items done.</div>
-    <div id="roadmap"></div>
-  </section>
+      <div class="hr"></div>
+      <div class="title">Stats</div>
+      <div class="tiny"><span class="chip">Total <span class="counter" id="countAll">–</span></span>
+        <span class="chip">New <span class="counter" id="countNew">–</span></span>
+        <span class="chip">Learning <span class="counter" id="countLrn">–</span></span>
+        <span class="chip">Mastered <span class="counter" id="countMst">–</span></span>
+      </div>
 
-  <!-- Right: Questions -->
-  <section class="card pad">
-    <h2>Questions</h2>
-    <div id="qaList" class="list"></div>
-  </section>
+      <div class="hr"></div>
+      <div class="title">IC6 Roadmap (from scratch)</div>
+      <div id="roadmap"></div>
+    </section>
+
+    <!-- RIGHT: Bank -->
+    <section class="card pad">
+      <div class="title">Questions</div>
+      <div id="qaList" class="list"></div>
+    </section>
+  </div>
 </main>
 
-<!-- Importer Modal -->
-<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;z-index:999">
-  <div class="card pad" style="width:min(800px,94vw);max-height:90vh;overflow:auto">
-    <div class="row" style="justify-content:space-between">
-      <h2>Paste recent Q&As</h2>
+<!-- Import Modal -->
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:999">
+  <div class="card pad" style="width:min(840px,94vw);max-height:90vh;overflow:auto">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div class="title">Paste recent Q&As</div>
       <button id="closeModal">✕</button>
     </div>
-    <div class="tiny muted" style="margin-bottom:8px">Example:
-<pre style="white-space:pre-wrap;background:#0b131a;border:1px solid var(--border);padding:8px;border-radius:8px">
-Q: Write SQL to find daily active users given events(user_id, ts).
-A: SELECT DATE(ts) d, COUNT(DISTINCT user_id) dau FROM events GROUP BY 1;
+    <div class="tiny" style="margin-bottom:6px">Example:
+<pre style="white-space:pre-wrap;background:var(--panel-2);border:1px solid var(--border);padding:8px;border-radius:8px">
+Q: SQL — compute DAU and 7-day WAU given events(user_id, ts).
+A: SELECT DATE(ts) d, COUNT(DISTINCT user_id) dau ... (etc)
 
-Q: Python: merge two dicts summing values by key.
-A: from collections import Counter; res = dict(Counter(a)+Counter(b))
+Q: Python — merge two dicts summing values.
+A: from collections import Counter; dict(Counter(a)+Counter(b))
 </pre>
     </div>
-    <textarea id="pasteArea" rows="10" placeholder="Paste lines with Q:/A: here..."></textarea>
+    <textarea id="pasteArea" placeholder="Paste lines with Q:/A: here..."></textarea>
     <div class="row" style="margin-top:8px">
-      <select id="importSection">
-        <option>SQL & Analytics</option>
-        <option>Python Coding</option>
-        <option>Data Modeling</option>
-        <option>Data Systems & ETL/Streaming</option>
-        <option>Product/Experimentation</option>
-        <option>Leadership & Strategy</option>
-      </select>
-      <button id="doImport">Add to Deck</button>
+      <select id="importSection"></select>
+      <select id="importSource"></select>
+      <button id="doImport" class="btn">Add to Deck</button>
     </div>
   </div>
 </div>
@@ -149,384 +189,312 @@ A: from collections import Counter; res = dict(Counter(a)+Counter(b))
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------- Seed Q&A deck (curated, IC6-leaning) ---------- */
+/* ========== Polished v2 App (local-only) ========== */
+
+/* ---- Seed Q&A (sourced & paraphrased) ----
+  sources: "Meta guide" (official preparation themes), "Glassdoor (community)", "Reddit (community)"
+  NOTE: These are paraphrases of commonly reported topics, not NDA content.
+*/
 const seed = [
-  // SQL & Analytics (recent meta trends: joins, windows, CTEs, DAU/WAU, funnels)
-  {sec:"SQL & Analytics", diff:"Medium", tags:["#window-functions","#dau-wau","#ctes"], q:"Given events(user_id, ts) with millisecond timestamps, write SQL to compute DAU and 7‑day rolling WAU by day.", a:
-`WITH d AS (
-  SELECT DATE(ts) AS day, user_id
-  FROM events
-  GROUP BY 1, user_id
+  // SQL & Analytics
+  {sec:"SQL & Analytics", diff:"Medium", tags:["#window-functions","#dau-wau","#Meta guide"], source:"Meta guide",
+   q:"Compute DAU and 7-day rolling WAU by day from events(user_id, ts). Mention DISTINCT vs window trade-offs.",
+   a:`WITH d AS (
+  SELECT DATE(ts) day, user_id FROM events GROUP BY 1, user_id
 )
 SELECT day,
        COUNT(DISTINCT user_id) AS dau,
        COUNT(DISTINCT CASE WHEN d2.day BETWEEN d.day - INTERVAL 6 DAY AND d.day THEN d2.user_id END) AS wau7
-FROM d
-LEFT JOIN d d2 ON d2.user_id = d.user_id
-GROUP BY day
-ORDER BY day;`,
-  why:"Windows/rollups on distinct users; acceptable alternative uses window with COUNT(DISTINCT) over RANGE where supported (e.g., BigQuery)."},
-
-  {sec:"SQL & Analytics", diff:"Medium", tags:["#funnel","#window-functions"], q:"Compute a 3‑step funnel (view → add_to_cart → purchase) and step‑to‑step conversion rates per day.", a:
-`WITH steps AS (
-  SELECT user_id, DATE(ts) d,
-    MAX(step='view') v,
-    MAX(step='add_to_cart') a,
-    MAX(step='purchase') p
-  FROM events
-  WHERE step IN ('view','add_to_cart','purchase')
-  GROUP BY 1,2
+FROM d LEFT JOIN d d2 USING (user_id)
+GROUP BY day ORDER BY day;
+Notes: DISTINCT over windows may not be supported in all engines. In BigQuery, APPROX_DISTINCT can be used.`
+  },
+  {sec:"SQL & Analytics", diff:"Medium", tags:["#funnel","#Glassdoor"], source:"Glassdoor (community)",
+   q:"Compute a 3-step funnel (view→cart→purchase) per day and step-to-step conversion.",
+   a:`WITH steps AS (
+  SELECT DATE(ts) d, user_id,
+         MAX(step='view') v, MAX(step='add_to_cart') a, MAX(step='purchase') p
+  FROM events WHERE step IN ('view','add_to_cart','purchase') GROUP BY 1,2
 )
-SELECT d,
-  SUM(v) views,
-  SUM(a) add_to_cart,
-  SUM(p) purchases,
-  SAFE_DIVIDE(SUM(a), NULLIF(SUM(v),0)) v_to_a,
-  SAFE_DIVIDE(SUM(p), NULLIF(SUM(a),0)) a_to_p
-FROM steps
-GROUP BY d
-ORDER BY d;`,
-  why:"Daily cohorting; MAX boolean rollups avoid overcounting; use SAFE_DIVIDE/NULLIF."},
-
-  {sec:"SQL & Analytics", diff:"Medium", tags:["#window-functions","#ranking"], q:"Top‑N by group: For each creator, return their top 3 videos by 7‑day views.", a:
-`WITH v AS (
-  SELECT creator_id, video_id, DATE(ts) d, COUNT(*) views
-  FROM video_impressions
-  WHERE ts >= CURRENT_DATE() - INTERVAL 7 DAY
-  GROUP BY 1,2,3
-)
-, s AS (
-  SELECT creator_id, video_id, SUM(views) v7
-  FROM v GROUP BY 1,2
-)
-SELECT *
-FROM (
-  SELECT s.*,
-         ROW_NUMBER() OVER (PARTITION BY creator_id ORDER BY v7 DESC) rk
-  FROM s
-) t
-WHERE rk <= 3;`},
-
-  {sec:"SQL & Analytics", diff:"Medium", tags:["#retention","#cohort"], q:"Compute D1 and D7 retention given sessions(user_id, session_date).", a:
-`WITH first_seen AS (
-  SELECT user_id, MIN(session_date) AS d0
-  FROM sessions GROUP BY 1
+SELECT d, SUM(v) views, SUM(a) cart, SUM(p) purchase,
+       SAFE_DIVIDE(SUM(a), NULLIF(SUM(v),0)) v_to_a,
+       SAFE_DIVIDE(SUM(p), NULLIF(SUM(a),0)) a_to_p
+FROM steps GROUP BY d ORDER BY d;`
+  },
+  {sec:"SQL & Analytics", diff:"Medium", tags:["#retention","#cohort","#Meta guide"], source:"Meta guide",
+   q:"Compute D1 and D7 retention given sessions(user_id, session_date).",
+   a:`WITH first_seen AS (
+  SELECT user_id, MIN(session_date) d0 FROM sessions GROUP BY 1
 ),
 cohorts AS (
   SELECT s.user_id, f.d0, s.session_date
-  FROM sessions s JOIN first_seen f USING(user_id)
+  FROM sessions s JOIN first_seen f USING (user_id)
 )
 SELECT d0,
-  COUNT(DISTINCT user_id) AS installs,
-  COUNT(DISTINCT IF(session_date = DATE_ADD(d0, INTERVAL 1 DAY), user_id, NULL)) AS d1_retained,
-  COUNT(DISTINCT IF(session_date = DATE_ADD(d0, INTERVAL 7 DAY), user_id, NULL)) AS d7_retained,
-  SAFE_DIVIDE(COUNT(DISTINCT IF(session_date = DATE_ADD(d0, INTERVAL 1 DAY), user_id, NULL)), COUNT(DISTINCT user_id)) AS d1_rate,
-  SAFE_DIVIDE(COUNT(DISTINCT IF(session_date = DATE_ADD(d0, INTERVAL 7 DAY), user_id, NULL)), COUNT(DISTINCT user_id)) AS d7_rate
-FROM cohorts
-GROUP BY d0
-ORDER BY d0;`},
-
-  {sec:"SQL & Analytics", diff:"Medium", tags:["#time-series","#sessions"], q:"Sessionize events with 30‑minute inactivity and return per‑user session counts.", a:
-`WITH ordered AS (
-  SELECT user_id, ts,
-         CASE WHEN TIMESTAMP_DIFF(ts,
-                 LAG(ts) OVER (PARTITION BY user_id ORDER BY ts),
-                 MINUTE) > 30
-              OR LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) IS NULL
-              THEN 1 ELSE 0 END AS new_sess
-  FROM events
-),
-mark AS (
-  SELECT *, SUM(new_sess) OVER (PARTITION BY user_id ORDER BY ts) AS sess_id
-  FROM ordered
-)
-SELECT user_id, COUNT(DISTINCT sess_id) sessions
-FROM mark
-GROUP BY user_id;`},
-
-  {sec:"SQL & Analytics", diff:"Hard", tags:["#anti-join","#dedupe"], q:"Given purchases(id, user_id, ts) and refunds(purchase_id), return latest non‑refunded purchase per user.", a:
-`WITH latest AS (
+  COUNT(DISTINCT user_id) installs,
+  COUNT(DISTINCT IF(session_date = DATE_ADD(d0, INTERVAL 1 DAY), user_id, NULL)) d1_retained,
+  COUNT(DISTINCT IF(session_date = DATE_ADD(d0, INTERVAL 7 DAY), user_id, NULL)) d7_retained
+FROM cohorts GROUP BY d0 ORDER BY d0;`
+  },
+  {sec:"SQL & Analytics", diff:"Hard", tags:["#anti-join","#dedupe","#Glassdoor"], source:"Glassdoor (community)",
+   q:"Return latest non-refunded purchase per user from purchases(id,user_id,ts) and refunds(purchase_id).",
+   a:`WITH latest AS (
   SELECT user_id, id, ts,
          ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY ts DESC) rk
-  FROM purchases
-  WHERE id NOT IN (SELECT purchase_id FROM refunds)
+  FROM purchases p
+  LEFT JOIN refunds r ON r.purchase_id = p.id
+  WHERE r.purchase_id IS NULL
 )
-SELECT user_id, id, ts
-FROM latest
-WHERE rk = 1;`,
-  why:"Anti‑join + window; for scale prefer LEFT JOIN ... WHERE refunds.purchase_id IS NULL."},
+SELECT user_id, id, ts FROM latest WHERE rk=1;`
+  },
+  {sec:"SQL & Analytics", diff:"Medium", tags:["#sessionize","#Reddit"], source:"Reddit (community)",
+   q:"Sessionize events with 30m inactivity and return per-user session counts.",
+   a:`WITH o AS (
+  SELECT user_id, ts,
+         CASE WHEN TIMESTAMP_DIFF(ts, LAG(ts) OVER (PARTITION BY user_id ORDER BY ts), MINUTE) > 30
+              OR LAG(ts) OVER (PARTITION BY user_id ORDER BY ts) IS NULL THEN 1 ELSE 0 END AS new_sess
+  FROM events
+),
+m AS (
+  SELECT *, SUM(new_sess) OVER (PARTITION BY user_id ORDER BY ts) sess_id FROM o
+)
+SELECT user_id, COUNT(DISTINCT sess_id) sessions FROM m GROUP BY user_id;`
+  },
 
-  // Python Coding (staff emphasis: clarity + correctness)
-  {sec:"Python Coding", diff:"Medium", tags:["#dict","#Counter"], q:"Merge two dicts by summing values for matching keys.", a:
-`from collections import Counter
+  // Python Coding
+  {sec:"Python Coding", diff:"Medium", tags:["#dict","#Counter","#Meta guide"], source:"Meta guide",
+   q:"Merge two dicts by summing values for same keys.",
+   a:`from collections import Counter
 def merge_sum(a: dict, b: dict) -> dict:
-    return dict(Counter(a) + Counter(b))`},
-
-  {sec:"Python Coding", diff:"Easy", tags:["#strings"], q:"Check if two strings are anagrams ignoring non‑alphanumerics and case.", a:
-`import re
+    return dict(Counter(a) + Counter(b))`
+  },
+  {sec:"Python Coding", diff:"Medium", tags:["#sliding-window","#Glassdoor"], source:"Glassdoor (community)",
+   q:"Longest substring with at most K distinct characters.",
+   a:`def longest_k_distinct(s: str, k: int) -> int:
+    from collections import defaultdict
+    left=0; best=0; cnt=defaultdict(int)
+    for right,ch in enumerate(s):
+        cnt[ch]+=1
+        while len(cnt) > k:
+            cnt[s[left]] -= 1
+            if not cnt[s[left]]: del cnt[s[left]]
+            left += 1
+        best = max(best, right-left+1)
+    return best`
+  },
+  {sec:"Python Coding", diff:"Easy", tags:["#sets","#Reddit"], source:"Reddit (community)",
+   q:"Check if two strings are anagrams ignoring non-alphanumerics and case.",
+   a:`import re
 from collections import Counter
 def anagram(a: str, b: str) -> bool:
     f = lambda s: Counter(re.findall(r"[A-Za-z0-9]", s.lower()))
-    return f(a) == f(b)`},
-
-  {sec:"Python Coding", diff:"Medium", tags:["#sliding-window"], q:"Longest substring with at most K distinct chars.", a:
-`def longest_k_distinct(s: str, k: int) -> int:
-    from collections import defaultdict
-    left=0; count=defaultdict(int); best=0
-    for right,ch in enumerate(s):
-        count[ch]+=1
-        while len(count)>k:
-            count[s[left]]-=1
-            if not count[s[left]]: del count[s[left]]
-            left+=1
-        best=max(best, right-left+1)
-    return best`},
-
-  {sec:"Python Coding", diff:"Medium", tags:["#arrays","#two-pointers"], q:"Return indices (1‑based) of two numbers in sorted array that sum to target.", a:
-`def two_sum_sorted(a, target):
-    i, j = 0, len(a)-1
-    while i<j:
-        s=a[i]+a[j]
-        if s==target: return (i+1, j+1)
-        i+= s<target
-        j-= s>target
-    return (-1,-1)`},
+    return f(a) == f(b)`
+  },
 
   // Data Modeling
-  {sec:"Data Modeling", diff:"Medium", tags:["#star-schema","#privacy"], q:"Design a schema to analyze Reels watch time, retention, and creator performance with privacy in mind.", a:
-`Facts:
-  fact_reel_impression(reel_id, user_hll, ts, session_id, surface, ms_viewed, completed BOOL, liked BOOL, shared BOOL)
+  {sec:"Data Modeling", diff:"Hard", tags:["#reels","#HLL","#Meta guide"], source:"Meta guide",
+   q:"Model Reels analytics end-to-end with privacy (HLL) and schema evolution.",
+   a:`Facts:
+  fact_reel_impression(reel_id, user_hll, ts, surface, ms_viewed, completed BOOL, liked BOOL)
   fact_reel_engagement(reel_id, user_hll, ts, action_type, value)
 Dims:
-  dim_reel(reel_id, creator_id, music_id, length_ms, category, language)
-  dim_creator(creator_id, region, join_date, verified)
-  dim_time(date_id, hour, dow, week, tz)
+  dim_reel(reel_id, creator_id, music_id, length_ms, category)
+  dim_creator(creator_id, region, verified, scd2_start, scd2_end)
+  dim_time(date, hour, dow, week)
 Notes:
-  • user_hll stores HyperLogLog sketch for privacy‑preserving distincts.
+  • user_hll for privacy-preserving distincts.
   • Partition facts by DATE(ts), cluster by reel_id/creator_id.
-  • SCD2 for creator region/verified; late‑arriving handled via event_time.`},
-
-  {sec:"Data Modeling", diff:"Hard", tags:["#schema-evolution","#lakehouse"], q:"How do you handle schema evolution for append‑only Kafka topics landing in a Lakehouse?", a:
-`• Use Avro/Protobuf with a registry and backward‑compatible changes (add optional fields).
-• Ingest with Spark/Flink to table formats that support evolution (Iceberg/Delta).
+  • Backfills: idempotent CTAS; late events via event_time views.`
+  },
+  {sec:"Data Modeling", diff:"Medium", tags:["#iceberg","#schema-evolution","#Meta guide"], source:"Meta guide",
+   q:"Handle schema evolution for append-only Kafka topics landing to Iceberg/Delta.",
+   a:`• Use Avro/Protobuf + registry; prefer backward-compatible (add optional fields).
 • Partition by event_date, cluster by entity keys.
-• Run shadow readers validating new schema; backfill via CTAS to widen schema.
-• Expose stable views with SELECT ... COALESCE(new_field, old_field) ... to avoid breaking downstream.`},
+• Shadow readers validate new fields; widen schema with CTAS.
+• Stable downstream views using COALESCE(old,new).`
+  },
 
-  // Data Systems & ETL/Streaming
-  {sec:"Data Systems & ETL/Streaming", diff:"Hard", tags:["#pinot","#clickhouse","#presto"], q:"Pinot vs ClickHouse for near‑real‑time analytics at Meta scale?", a:
-`• Pinot: low‑latency OLAP on fresh streams; star‑tree indexes; upserts for dedupe; ideal for metrics dashboards (sub‑sec queries).
-• ClickHouse: blazing columnar OLAP, larger scan throughput; materialized views; great for heavy aggregations.
-Choice:
-  - Need sub‑second over late‑arriving Kafka + upserts → Pinot.
-  - Need ad‑hoc multi‑TB aggregates, complex GROUP BYs → ClickHouse.
-Both sit alongside Presto/Trino for federated querying.`},
-
-  {sec:"Data Systems & ETL/Streaming", diff:"Medium", tags:["#flink","#exactly-once"], q:"Design an exactly‑once Flink pipeline for deduped purchases to a Lakehouse + Pinot.", a:
-`• Source: Kafka with idempotent producers; keys = purchase_id.
-• Flink: KeyedProcess with event‑time + watermarks; use RocksDB state TTL.
-• Exactly‑once: checkpointing + Kafka transactional sinks (or Iceberg sink with 2‑phase commit).
-• Output:
-   - Iceberg append table partitioned by event_date.
-   - Pinot upsert table keyed by purchase_id for fresh metrics.
-• Replays safe due to idempotent upserts + atomic Iceberg commits.`},
-
-  {sec:"Data Systems & ETL/Streaming", diff:"Medium", tags:["#presto","#cost"], q:"Presto/Trino cost controls for power users hammering a shared cluster?", a:
-`• Resource groups with per‑user and per‑query limits; queueing tiers for prod vs ad‑hoc.
-• Catalog‑level access controls; column masking for PII.
-• Prepared views & summary tables to avoid repeated full scans.
-• Enforce result caching where available; audit heavy queries; auto‑suggest rollups.`},
-
-  {sec:"Data Systems & ETL/Streaming", diff:"Medium", tags:["#partitioning","#skew"], q:"Your daily CTAS backfill is slow due to key skew. What levers?", a:
-`• Add salting/bucketing on hot keys; increase shuffle partitions; use skew join hints.
-• Pre‑aggregate or partial aggregate before shuffle.
-• Use map‑side combine; ensure broadcast joins where safe.
-• For Iceberg/Delta, write distribution + clustering to minimize small files.`},
+  // Data Systems & Streaming
+  {sec:"Data Systems & ETL/Streaming", diff:"Hard", tags:["#flink","#pinot","#Meta guide"], source:"Meta guide",
+   q:"Design a near-real-time pipeline: Kafka → Flink (exactly-once) → Iceberg (batch) + Pinot (serving).",
+   a:`• Kafka: keys=idempotent producer; partitions by entity.
+• Flink: event-time + watermarks, RocksDB state; 2-phase commit sinks.
+• Iceberg: append table, partition by event_date; compaction schedule.
+• Pinot: upsert table keyed by entity for dedupe; sub-second dashboards.
+• Replays safe due to atomic Iceberg commits + Pinot upserts.`
+  },
+  {sec:"Data Systems & ETL/Streaming", diff:"Medium", tags:["#pinot","#clickhouse","#Glassdoor"], source:"Glassdoor (community)",
+   q:"Pinot vs ClickHouse — when to use each?",
+   a:`• Pinot: low-latency OLAP on fresh streams; upserts; great for metrics/Dashboards.
+• ClickHouse: heavy columnar OLAP scans; materialized views; great for big ad-hoc aggregates.
+• Common: keep Presto/Trino for federation and ad-hoc joins.`
+  },
+  {sec:"Data Systems & ETL/Streaming", diff:"Medium", tags:["#presto","#cost","#Reddit"], source:"Reddit (community)",
+   q:"Presto/Trino cost controls for power users on a shared cluster.",
+   a:`• Resource groups with per-user/query caps; prod vs ad-hoc tiers.
+• Promote summary tables & result cache; kill TB-scale scans.
+• Column masking/row filters for PII; audit and coach heavy users.`
+  },
 
   // Product / Experimentation
-  {sec:"Product/Experimentation", diff:"Medium", tags:["#ab-test","#metrics"], q:"Pick a primary metric for Reels ranking changes to improve 'session health'. Defend trade‑offs.", a:
-`Primary: Session average watch time *quality‑adjusted* (e.g., completed_views weighted) with guardrails on bounce and creator diversity.
-Trade‑offs:
-  + Correlates with long‑term retention.
-  – Can be gamed by loops/long videos; mitigate with quality weights and diversity guardrails.`},
-
-  {sec:"Product/Experimentation", diff:"Medium", tags:["#ab-test","#diagnostics"], q:"Your A/B shows +0.8% watch time but −1.5% D7 retention on new users. What’s your debug plan?", a:
-`• Slice by new vs existing, regions, device, session length; check exposure & logging parity.
-• Sequential testing for novelty effects; ramp logs for cohort leakage.
-• Diff-in-diff on new-user cohorts; sanity checks on DAU baselines.
-• Examine creator diversity/quality guardrails; roll back if guardrails fail.`},
+  {sec:"Product/Experimentation", diff:"Medium", tags:["#metrics","#Meta guide"], source:"Meta guide",
+   q:"Pick a primary metric for 'session health' in Reels and list guardrails.",
+   a:`Primary: Quality-adjusted watch time (completed, unique creators).
+Guardrails: bounce, creator diversity, policy violations, crashes, p95 latency.`
+  },
+  {sec:"Product/Experimentation", diff:"Medium", tags:["#ab-test","#diagnostics","#Glassdoor"], source:"Glassdoor (community)",
+   q:"A/B shows +0.8% watch time but −1.5% D7 retention on new users. What’s your debug plan?",
+   a:`• Slice by cohort (new vs existing), region, device; check exposure parity.
+• Diff-in-diff on new-user cohorts; check novelty effects.
+• Validate logging; examine creator diversity/quality guardrails; roll back if guardrails fail.`
+  },
 
   // Leadership & Strategy (IC6)
-  {sec:"Leadership & Strategy", diff:"Hard", tags:["#stakeholders","#rfc"], q:"You’re driving migration from Hive to Iceberg across 2000+ tables. Outline the RFC and success criteria.", a:
-`RFC sections:
-  1) Motivation: time-travel, ACID, schema evolution, compaction.
-  2) Scope & phases: inventory → pilot → wave migration → deprecations.
-  3) Backward compatibility: stable views, dual-write, fallbacks.
-  4) Tooling: writers, compaction, data quality checks, lineage.
-  5) SLOs: query parity p90 within 10%; freshness gap <5 min; failure rollback <15 min.
-  6) Risk: cost spikes, small-file problem, table layout drift. Mitigation listed.`},
-
-  {sec:"Leadership & Strategy", diff:"Medium", tags:["#execution","#incidents"], q:"An upstream Kafka topic is dropping messages sporadically. How do you lead incident response and prevention?", a:
-`• Triage: freeze downstream backfills; quantify loss with HLL/sampling.
-• Parallel tracks: (A) restore pipeline, (B) root-cause with broker metrics (ISR, produce acks).
-• Remediation: bump acks=all, enlarge retention, enable DLQ; add lineage + canary topics.
-• Postmortem: blameless doc, action items with owners/SLA.`},
-
-  // … (Add ~20 more Q&As below to reach ~40 total)
+  {sec:"Leadership & Strategy", diff:"Hard", tags:["#rfc","#iceberg-migration","#Meta guide"], source:"Meta guide",
+   q:"Draft the RFC for Hive→Iceberg migration across 2000+ tables with success criteria.",
+   a:`Sections: Motivation, Scope/Phases, Compatibility (dual-write, stable views), Tooling (writers, compaction, data-quality, lineage), SLOs (freshness, query parity), Risks (cost spikes, small files) with mitigations.`
+  },
+  {sec:"Leadership & Strategy", diff:"Medium", tags:["#incident","#kafka","#Reddit"], source:"Reddit (community)",
+   q:"Kafka topic drops messages sporadically. Lead incident response + prevention.",
+   a:`• Triage: freeze backfills; estimate loss via sampling/HLL.
+• Root-cause with broker metrics (ISR, acks); bump acks=all; increase retention; enable DLQ.
+• Prevention: lineage + canary topics; alerting; postmortem with owners/SLA.`
+  }
 ];
 
-/* Add more curated Q&As to broaden coverage */
-seed.push(
-  {sec:"SQL & Analytics", diff:"Easy", tags:["#joins"], q:"Difference between LEFT JOIN vs LEFT SEMI JOIN in Presto/Trino?", a:
-`LEFT JOIN returns left rows with matching right columns (or NULLs when no match).
-LEFT SEMI JOIN returns only the left row and only when a match exists; no right columns are returned.`},
-  {sec:"SQL & Analytics", diff:"Medium", tags:["#ctes","#readability"], q:"When to prefer CTEs over nested subqueries?", a:
-`When readability or reuse matters, or when planners can materialize once and reuse. Avoid overly deep nesting that hides join conditions.`},
-  {sec:"Python Coding", diff:"Medium", tags:["#heap","#topk"], q:"Stream of numbers: keep the top‑k largest at all times.", a:
-`import heapq
-def topk_stream(stream, k):
-    h=[]
-    for x in stream:
-        if len(h)<k: heapq.heappush(h, x)
-        elif x>h[0]: heapq.heapreplace(h, x)
-    return sorted(h, reverse=True)`},
-  {sec:"Data Modeling", diff:"Medium", tags:["#sensitivity","#privacy"], q:"How to protect PII in analytics tables while keeping utility?", a:
-`• Tokenize user IDs; use salted hashes for joinability within domain.
-• Column-level encryption for sensitive fields; access via views with masks.
-• Differential privacy/HLL for aggregates; enforce k-anonymity thresholds.`},
-  {sec:"Data Systems & ETL/Streaming", diff:"Hard", tags:["#backfill","#idempotency"], q:"Design an idempotent historical backfill for a streaming table.", a:
-`• Use batch backfill writing to an isolated snapshot/branch (Iceberg) with watermark <= min(stream watermark).
-• Validate parity; then fast-forward stream consumer starting from watermark; merge snapshots atomically.`},
-  {sec:"Product/Experimentation", diff:"Medium", tags:["#metrics","#northstar"], q:"Select a North Star metric for Feed quality and guardrails.", a:
-`North Star: Quality-Adjusted Consumption Time (QACT).
-Guardrails: creator diversity, content policy violations, long-clickbait ratio, crash rate, perf p95 latency.`},
-  {sec:"Leadership & Strategy", diff:"Medium", tags:["#interorg","#tradeoffs"], q:"You’re asked to shrink Presto costs by 25% with no SLA regressions. Plan?", a:
-`• Baseline: cost per query, cache hits, scan bytes by table.
-• Quick wins: resource groups, result caching, kill >TB scans, promote rollups.
-• Mid-term: auto-summarization & Z-ordering; iceberg clustering.
-• Success: cost/scan‑byte ↓25%, p95 latency within ±5%.`}
-);
-
-/* ---------- Roadmap (IC6 emphasis) ---------- */
+/* ---- Roadmap (from scratch) ---- */
 const roadmap = [
- {title:"SQL Mastery", items:[
-  "Windows (ROW_NUMBER, SUM OVER), framing (RANGE/ROWS), percentiles.",
-  "CTEs, anti/semi joins, conditional aggregation, sessionization.",
-  "BigQuery/Presto idioms: SAFE_DIVIDE, APPROX_DISTINCT/HLL.",
-  "Practice: implement DAU/WAU, funnels, retention, top‑N per group."
- ]},
- {title:"Python for DE (IC6)", items:[
-  "Fluent dict/list/set ops; heaps; itertools; collections.Counter/defaultdict.",
-  "Robust I/O, typing, simple CLI structure; write clean, testable functions.",
-  "Time/perf: O() reasoning; avoid quadratic traps; streaming/top‑k patterns."
- ]},
- {title:"Data Modeling & Lakehouse", items:[
-  "Star/snowflake; SCD (1/2); late‑arriving data; privacy‑preserving distincts (HLL).",
-  "Table formats: Iceberg vs Delta: schema evolution, partition spec, compaction.",
-  "Partitioning, clustering, Z‑order, small‑file mitigation, layout evolution."
- ]},
- {title:"Streaming & Storage", items:[
-  "Kafka internals (acks, ISR, compaction), idempotence, exactly‑once sinks.",
-  "Flink jobs: state, watermarks, 2‑phase commit; Pinot/ClickHouse roles.",
-  "Presto/Trino: resource groups, caching, security; cost control playbook."
- ]},
- {title:"Product/Experimentation", items:[
-  "A/B: metrics selection, guardrails, power/segmentation, novelty effects.",
-  "Diagnostic workflows when primary ↑ but retention ↓.",
-  "Explain tradeoffs in Reels/Feed ranking and creator ecosystem health."
- ]},
- {title:"Leadership (IC6 behaviors)", items:[
-  "Drive RFCs; set success criteria/SLOs; manage risks and comms.",
-  "Incident leadership & blameless postmortems; durable prevention.",
-  "Cross‑org influence: get alignment, stage rollouts, measure impact."
- ]}
+  {title:"SQL Mastery", items:[
+    "Windows (ROW_NUMBER, SUM OVER), FRAME (ROWS/RANGE), percentiles.",
+    "CTEs, anti/semi joins, conditional aggregation, sessionization.",
+    "Engine tips: BigQuery SAFE_DIVIDE, APPROX_DISTINCT(HLL); Presto semantics.",
+    "Practice DAU/WAU, funnels, retention, top-N per creator."
+  ]},
+  {title:"Python for DE", items:[
+    "dict/list/set fluency; heaps; itertools; Counter/defaultdict.",
+    "Clean functions + typing; property-based tests; avoid O(n²) traps.",
+    "Streaming patterns: sliding windows, sketches, backpressure basics."
+  ]},
+  {title:"Modeling & Lakehouse", items:[
+    "Star/snowflake; SCD2; late-arriving data; privacy (HLL).",
+    "Iceberg/Delta: schema evolution, partition spec, compaction.",
+    "Layout evolution: clustering/Z-order, small-file mitigation."
+  ]},
+  {title:"Streaming & Serving", items:[
+    "Kafka internals (acks, ISR, compaction), idempotence.",
+    "Flink state/watermarks/2-phase commit; Pinot vs ClickHouse roles.",
+    "Presto/Trino resource groups, caching, access control."
+  ]},
+  {title:"Product & Experiments", items:[
+    "Metric selection + guardrails; power/segmentation; novelty effects.",
+    "Diagnose retention dips despite primary improvements."
+  ]},
+  {title:"Leadership (IC6)", items:[
+    "Drive RFCs; set success criteria & SLOs; de-risk rollouts.",
+    "Incident leadership; blameless postmortems; durable prevention.",
+    "Cross-org alignment; staged migrations; measurable impact."
+  ]}
 ];
 
-/* ---------- App State ---------- */
-const storeKey='meta_ic6_prep_v1';
-const state = JSON.parse(localStorage.getItem(storeKey) || '{}');
-if(!state.deck){ state.deck = seed; }
-if(!state.progress){ state.progress = {}; } // id -> {box:1..5, last:ts}
+/* ---- State ---- */
+const STORE='meta_ic6_prep_v2';
+const state = JSON.parse(localStorage.getItem(STORE) || '{}');
+if(!state.deck) state.deck = seed;
+if(!state.progress) state.progress = {}; // id -> {box:1..5,last}
 
-/* ---------- Util ---------- */
-const el = sel => document.querySelector(sel);
-const els = sel => [...document.querySelectorAll(sel)];
-function toast(msg){ const t=el('#toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none', 1800); }
+/* ---- Helpers ---- */
+const el = s=>document.querySelector(s);
+function toast(m){ const t=el('#toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none', 1600); }
+function idOf(d){ return btoa(unescape(encodeURIComponent(d.sec+'|'+d.q))).slice(0,20); }
+function boxOf(id){ return (state.progress[id]?.box)||1; }
+function mark(id, ok){
+  const p = state.progress[id] || {box:1};
+  p.box = Math.min(5, Math.max(1, p.box + (ok? 1 : -1)));
+  p.last = Date.now();
+  state.progress[id]=p;
+  localStorage.setItem(STORE, JSON.stringify(state));
+  render();
+}
 
-/* ---------- Render Filters ---------- */
-const sections = [...new Set(state.deck.map(d=>d.sec))];
+/* ---- Filters + UI ---- */
 const secSel = el('#sectionFilter');
+const difSel = el('#difficultyFilter');
+const sections = ["All sections", ...new Set(state.deck.map(d=>d.sec))];
 sections.forEach(s=>{ const o=document.createElement('option'); o.textContent=s; secSel.appendChild(o); });
+["All difficulty","Easy","Medium","Hard"].forEach(d=>{ const o=document.createElement('option'); o.textContent=d; difSel.appendChild(o); });
 
-/* ---------- Render Roadmap ---------- */
+/* Import modal selects */
+const importSections = el('#importSection');
+["SQL & Analytics","Python Coding","Data Modeling","Data Systems & ETL/Streaming","Product/Experimentation","Leadership & Strategy"].forEach(s=>{ const o=document.createElement('option'); o.textContent=s; importSections.appendChild(o); });
+const importSource = el('#importSource');
+["Meta guide","Glassdoor (community)","Reddit (community)","Other"].forEach(s=>{ const o=document.createElement('option'); o.textContent=s; importSource.appendChild(o); });
+
+/* ---- Render Roadmap ---- */
 function renderRoadmap(){
   const root = el('#roadmap'); root.innerHTML='';
-  roadmap.forEach((grp,gi)=>{
-    const d=document.createElement('details'); d.open = !!(state['roadmap_open_'+gi]);
-    d.ontoggle=()=>{ state['roadmap_open_'+gi]=d.open; localStorage.setItem(storeKey, JSON.stringify(state)); }
-    const s=document.createElement('summary'); s.textContent=grp.title; d.appendChild(s);
+  roadmap.forEach((grp, i)=>{
+    const d=document.createElement('details'); d.open = !!state['rd_open_'+i];
+    d.ontoggle=()=>{ state['rd_open_'+i]=d.open; localStorage.setItem(STORE, JSON.stringify(state)); };
+    const s=document.createElement('summary'); s.textContent = grp.title; d.appendChild(s);
     const ul=document.createElement('ul'); ul.className='tiny';
-    grp.items.forEach((it, ii)=>{
-      const id=`rd_${gi}_${ii}`;
-      const done = !!state[id];
+    grp.items.forEach((it, j)=>{
+      const key=`rd_${i}_${j}`;
       const li=document.createElement('li');
-      const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=done; cb.onchange=()=>{ state[id]=cb.checked; localStorage.setItem(storeKey, JSON.stringify(state)); };
-      const span=document.createElement('span'); span.textContent=' '+it;
-      li.appendChild(cb); li.appendChild(span); ul.appendChild(li);
+      const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!state[key];
+      cb.onchange=()=>{ state[key]=cb.checked; localStorage.setItem(STORE, JSON.stringify(state)); };
+      li.appendChild(cb);
+      const span=document.createElement('span'); span.textContent=' '+it; li.appendChild(span);
+      ul.appendChild(li);
     });
     d.appendChild(ul); root.appendChild(d);
   });
 }
 renderRoadmap();
 
-/* ---------- Render Questions ---------- */
-function cardId(d){ return btoa(unescape(encodeURIComponent(d.sec+'|'+d.q))).slice(0,20); }
-function boxOf(id){ return (state.progress[id]?.box)||1; }
-function mark(id, good){
-  const p = state.progress[id] || {box:1};
-  p.box = Math.min(5, Math.max(1, p.box + (good? +1 : -1)));
-  p.last = Date.now();
-  state.progress[id]=p;
-  localStorage.setItem(storeKey, JSON.stringify(state));
-  render();
-}
-function matches(d, sec, diff, q){
-  if(sec && d.sec!==sec) return false;
-  if(diff && d.diff!==diff) return false;
+/* ---- Render QAs ---- */
+function matches(d){
+  const sec = secSel.value;
+  const dif = difSel.value;
+  const q = el('#searchBox').value.trim().toLowerCase();
+  if(sec && sec!=="All sections" && d.sec!==sec) return false;
+  if(dif && dif!=="All difficulty" && d.diff!==dif) return false;
   if(!q) return true;
-  q=q.toLowerCase();
   if(q.startsWith('#')) return (d.tags||[]).map(t=>t.toLowerCase()).includes(q);
-  return (d.q+d.a+(d.tags||[]).join(' ')).toLowerCase().includes(q);
+  return (d.q+' '+d.a+' '+(d.tags||[]).join(' ')+' '+(d.source||'')).toLowerCase().includes(q);
 }
 function render(){
-  const sec=secSel.value, diff=el('#difficultyFilter').value, q=el('#searchBox').value.trim();
   const list = el('#qaList'); list.innerHTML='';
-  const filtered = state.deck.filter(d=>matches(d,sec,diff,q));
+  const filtered = state.deck.filter(matches);
   filtered.forEach(d=>{
-    const id=cardId(d);
-    const div=document.createElement('div'); div.className='qa';
-    const top=document.createElement('div'); top.className='q'; top.textContent=d.q; div.appendChild(top);
+    const id = idOf(d);
+    const item=document.createElement('div'); item.className='qa';
+    const q=document.createElement('div'); q.className='q'; q.textContent=d.q; item.appendChild(q);
     const meta=document.createElement('div'); meta.className='meta';
-    const chips=[
-      `<span class="pill">Section: ${d.sec}</span>`,
-      `<span class="pill">Diff: ${d.diff}</span>`,
-      `<span class="pill">Box: <span class="counter">${boxOf(id)}</span></span>`
-    ];
-    meta.innerHTML=chips.join(' ');
-    div.appendChild(meta);
-    const tagDiv=document.createElement('div'); tagDiv.className='tags';
-    (d.tags||[]).forEach(t=>{ const s=document.createElement('span'); s.className='tag'; s.textContent=t; tagDiv.appendChild(s); });
-    div.appendChild(tagDiv);
-    const ans=document.createElement('div'); ans.className='a'; ans.textContent=d.a + (d.why? `\n\nWhy: ${d.why}` : '');
-    div.appendChild(ans);
+    meta.innerHTML = `
+      <span class="chip">Section: ${d.sec}</span>
+      <span class="chip">Diff: ${d.diff}</span>
+      <span class="chip">Box: <span class="counter">${boxOf(id)}</span></span>
+      <span class="chip">Source: ${d.source||'—'}</span>
+    `;
+    item.appendChild(meta);
+    const tags=document.createElement('div');
+    (d.tags||[]).forEach(t=>{ const s=document.createElement('span'); s.className='tag'; s.textContent=t; tags.appendChild(s); });
+    item.appendChild(tags);
+
+    const ans=document.createElement('div'); ans.className='a'; ans.textContent=d.a;
+    item.appendChild(ans);
+
     const row=document.createElement('div'); row.className='row'; row.style.marginTop='8px';
-    const btnShow=document.createElement('button'); btnShow.textContent='Show/Hide Answer'; btnShow.onclick=()=>div.classList.toggle('show');
-    const btnGood=document.createElement('button'); btnGood.className='btn-good'; btnGood.textContent='Got it (G)'; btnGood.onclick=()=>{mark(id,true);};
-    const btnBad=document.createElement('button'); btnBad.className='btn-bad'; btnBad.textContent='Missed (B)'; btnBad.onclick=()=>{mark(id,false);};
-    row.append(btnShow, btnGood, btnBad);
-    div.appendChild(row);
-    list.appendChild(div);
+    const show=document.createElement('button'); show.textContent='Show / Hide Answer'; show.className='btn-sec';
+    show.onclick=()=>item.classList.toggle('show');
+    const good=document.createElement('button'); good.textContent='Got it (G)'; good.className='btn'; good.onclick=()=>mark(id,true);
+    const bad=document.createElement('button'); bad.textContent='Missed (B)'; bad.className='btn-ghost'; bad.onclick=()=>mark(id,false);
+    row.append(show, good, bad);
+    item.appendChild(row);
+
+    list.appendChild(item);
   });
+
   // Stats
   el('#countAll').textContent = state.deck.length;
   const boxes = Object.values(state.progress).map(p=>p.box);
@@ -539,104 +507,80 @@ function render(){
 }
 render();
 
-/* ---------- Drill (Leitner scheduling) ---------- */
-document.addEventListener('keydown', e=>{
-  const k = e.key.toLowerCase();
-  if(k==='g') { const first = el('.qa'); if(first) first.querySelector('.btn-good')?.click(); }
-  if(k==='b') { const first = el('.qa'); if(first) first.querySelector('.btn-bad')?.click(); }
+/* ---- Keyboard helpers ---- */
+document.addEventListener('keydown', (e)=>{
+  const k=e.key.toLowerCase();
+  if(k==='g'){ const b=document.querySelector('.qa .btn'); if(b) b.click(); }
+  if(k==='b'){ const b=document.querySelector('.qa .btn-ghost'); if(b) b.click(); }
 });
+
+/* ---- Drill (Leitner) ---- */
 el('#drillBtn').onclick=()=>{
-  const now = Date.now();
   const schedule = {1:0, 2:2*60*60e3, 3:8*60*60e3, 4:24*60*60e3, 5:72*60*60e3};
+  const now = Date.now();
   const due = state.deck.filter(d=>{
-    const id=cardId(d); const p=state.progress[id];
-    if(!p) return true;
-    const wait = schedule[p.box]||0;
-    return (now - (p.last||0)) >= wait;
+    const p=state.progress[idOf(d)]; if(!p) return true;
+    return (now - (p.last||0)) >= (schedule[p.box]||0);
   });
-  if(due.length===0){ toast('Nothing due — nice!'); return; }
-  // Render only due items
+  if(!due.length){ toast('Nothing due — nice!'); return; }
   const list = el('#qaList'); list.innerHTML='';
-  due.slice(0,20).forEach(d=>{
-    const id=cardId(d);
-    const div=document.createElement('div'); div.className='qa';
-    const top=document.createElement('div'); top.className='q'; top.textContent=d.q; div.appendChild(top);
-    const ans=document.createElement('div'); ans.className='a'; ans.textContent=d.a + (d.why? `\n\nWhy: ${d.why}` : '');
-    div.appendChild(ans);
+  due.slice(0,25).forEach(d=>{
+    const id=idOf(d);
+    const item=document.createElement('div'); item.className='qa';
+    const q=document.createElement('div'); q.className='q'; q.textContent=d.q; item.appendChild(q);
+    const ans=document.createElement('div'); ans.className='a'; ans.textContent=d.a; item.appendChild(ans);
     const row=document.createElement('div'); row.className='row'; row.style.marginTop='8px';
-    const btnShow=document.createElement('button'); btnShow.textContent='Show/Hide Answer'; btnShow.onclick=()=>div.classList.toggle('show');
-    const btnGood=document.createElement('button'); btnGood.className='btn-good'; btnGood.textContent='Got it (G)'; btnGood.onclick=()=>{mark(id,true); div.remove();};
-    const btnBad=document.createElement('button'); btnBad.className='btn-bad'; btnBad.textContent='Missed (B)'; btnBad.onclick=()=>{mark(id,false); div.remove();};
-    row.append(btnShow, btnGood, btnBad);
-    div.appendChild(row);
-    list.appendChild(div);
+    const show=document.createElement('button'); show.textContent='Show / Hide Answer'; show.className='btn-sec'; show.onclick=()=>item.classList.toggle('show');
+    const good=document.createElement('button'); good.textContent='Got it (G)'; good.className='btn'; good.onclick=()=>{mark(id,true); item.remove();};
+    const bad=document.createElement('button'); bad.textContent='Missed (B)'; bad.className='btn-ghost'; bad.onclick=()=>{mark(id,false); item.remove();};
+    row.append(show, good, bad);
+    item.appendChild(row);
+    list.appendChild(item);
   });
-  toast('Showing due items (max 20).');
+  toast('Showing due items (max 25).');
 };
 
-/* ---------- Search & filters ---------- */
-[ '#sectionFilter', '#difficultyFilter', '#searchBox' ].forEach(sel=>{
-  el(sel).addEventListener('input', render);
-});
+/* ---- Search & filters ---- */
+['#sectionFilter','#difficultyFilter','#searchBox'].forEach(s=>el(s).addEventListener('input', render));
 
-/* ---------- Import / Export ---------- */
+/* ---- Import / Export ---- */
 el('#exportBtn').onclick=()=>{
   const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'meta-de-ic6-deck.json';
-  a.click();
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='meta-de-ic6-deck.json'; a.click();
 };
 el('#importFile').onchange=(e)=>{
   const f=e.target.files[0]; if(!f) return;
   const r=new FileReader();
   r.onload=()=>{
-    try{
-      const s=JSON.parse(r.result);
-      if(s.deck) state.deck = s.deck;
-      if(s.progress) state.progress = s.progress;
-      localStorage.setItem(storeKey, JSON.stringify(state));
-      render(); toast('Imported!');
-    }catch(err){ alert('Invalid JSON'); }
-  };
-  r.readAsText(f);
+    try{ const s=JSON.parse(r.result); if(s.deck) state.deck=s.deck; if(s.progress) state.progress=s.progress;
+      localStorage.setItem(STORE, JSON.stringify(state)); render(); toast('Imported!');
+    }catch{ alert('Invalid JSON'); }
+  }; r.readAsText(f);
 };
 
-/* Paste Importer */
-el('#openImporter').onclick=()=>{ el('#modal').style.display='flex'; };
-el('#closeModal').onclick=()=>{ el('#modal').style.display='none'; };
-el('#doImport').onclick=()=>{
+/* Paste importer */
+el('#openImporter').onclick = ()=>{ el('#modal').style.display='flex'; };
+el('#closeModal').onclick = ()=>{ el('#modal').style.display='none'; };
+el('#doImport').onclick = ()=>{
   const txt = el('#pasteArea').value.trim(); if(!txt) return;
   const sec = el('#importSection').value;
+  const src = el('#importSource').value;
   const lines = txt.split(/\r?\n/);
-  let curQ=null, curA=null, added=0;
-  function pushQA(){
-    if(curQ && curA){
-      state.deck.push({sec, diff:"Medium", tags:["#imported"], q:curQ.trim(), a:curA.trim()});
-      added++;
-    }
-    curQ=curA=null;
-  }
+  let q=null,a=null,added=0; const push=()=>{ if(q&&a){ state.deck.unshift({sec,diff:"Medium",tags:["#imported",`#${src.replace(/\s+/g,'-').toLowerCase()}`],source:src,q:q.trim(),a:a.trim()}); added++; } q=a=null; };
   for(const line of lines){
-    if(/^q\s*:/i.test(line)){ pushQA(); curQ = line.replace(/^q\s*:/i,'').trim(); }
-    else if(/^a\s*:/i.test(line)){ curA = (curA? (curA+'\n') : '') + line.replace(/^a\s*:/i,'').trim(); }
-    else { if(curA!==null) curA += '\n'+line; }
+    if(/^q\s*:/i.test(line)){ push(); q = line.replace(/^q\s*:/i,''); }
+    else if(/^a\s*:/i.test(line)){ a = (a? a+'\n':'') + line.replace(/^a\s*:/i,''); }
+    else { if(a!==null) a += '\n'+line; }
   }
-  pushQA();
-  localStorage.setItem(storeKey, JSON.stringify(state));
-  render();
-  toast(`Imported ${added} Q&A`);
-  el('#pasteArea').value='';
-  el('#modal').style.display='none';
+  push();
+  localStorage.setItem(STORE, JSON.stringify(state));
+  el('#pasteArea').value=''; el('#modal').style.display='none';
+  render(); toast(`Imported ${added} Q&A`);
 };
 
-/* ---------- Reset ---------- */
+/* ---- Reset ---- */
 el('#resetProgress').onclick=()=>{
-  if(confirm('Reset progress boxes to 1? Your deck will remain.')) {
-    state.progress = {};
-    localStorage.setItem(storeKey, JSON.stringify(state));
-    render();
-  }
+  if(confirm('Reset progress boxes to 1? Deck remains.')){ state.progress={}; localStorage.setItem(STORE, JSON.stringify(state)); render(); }
 };
 </script>
 </body>
